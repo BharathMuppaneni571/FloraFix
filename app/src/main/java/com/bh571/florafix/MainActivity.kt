@@ -10,6 +10,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.bh571.florafix.ui.navigation.FloraFixNavKey
 import com.bh571.florafix.ui.screens.DashboardScreen
+import com.bh571.florafix.ui.screens.PlantDetailsScreen
+import com.bh571.florafix.ui.screens.ResultsScreen
+import com.bh571.florafix.ui.screens.ScannerScreen
 import com.bh571.florafix.ui.theme.FloraFixTheme
 
 class MainActivity : ComponentActivity() {
@@ -35,10 +38,34 @@ fun FloraFixApp() {
         },
         entryProvider = entryProvider {
             entry<FloraFixNavKey.Dashboard> {
-                DashboardScreen()
+                DashboardScreen(
+                    onNavigateToScanner = { backStack.add(FloraFixNavKey.Camera) },
+                    onNavigateToPlant = { id -> backStack.add(FloraFixNavKey.PlantDetails(id)) }
+                )
             }
             entry<FloraFixNavKey.Camera> {
-                // Placeholder for CameraScreen
+                ScannerScreen(
+                    onNavigateToResults = { label, confidence ->
+                        backStack.add(FloraFixNavKey.Results(label, confidence))
+                    }
+                )
+            }
+            entry<FloraFixNavKey.Results> { key ->
+                ResultsScreen(
+                    label = key.label,
+                    confidence = key.confidence,
+                    onNavigateHome = {
+                        while (backStack.size > 1) {
+                            backStack.removeLastOrNull()
+                        }
+                    }
+                )
+            }
+            entry<FloraFixNavKey.PlantDetails> { key ->
+                PlantDetailsScreen(
+                    plantId = key.plantId,
+                    onBack = { backStack.removeLastOrNull() }
+                )
             }
         }
     )

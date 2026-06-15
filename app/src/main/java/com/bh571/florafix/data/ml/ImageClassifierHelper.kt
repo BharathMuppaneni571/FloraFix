@@ -4,8 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.os.SystemClock
 import com.google.mediapipe.framework.image.BitmapImageBuilder
-import com.google.mediapipe.framework.image.MPImage
 import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.vision.core.ImageProcessingOptions
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.imageclassifier.ImageClassifier
 import com.google.mediapipe.tasks.vision.imageclassifier.ImageClassifierResult
@@ -49,7 +49,12 @@ class ImageClassifierHelper(
     fun classify(bitmap: Bitmap, rotation: Int) {
         val frameTime = SystemClock.uptimeMillis()
         val mpImage = BitmapImageBuilder(bitmap).build()
-        imageClassifier?.classifyAsync(mpImage, frameTime)
+        
+        val imageProcessingOptions = ImageProcessingOptions.builder()
+            .setRotationDegrees(rotation)
+            .build()
+            
+        imageClassifier?.classifyAsync(mpImage, imageProcessingOptions, frameTime)
     }
 
     fun close() {

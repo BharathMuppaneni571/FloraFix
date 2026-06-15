@@ -42,15 +42,16 @@ FloraFix AI Pro is a sophisticated, offline-first Android application designed f
   - Project structure follows Clean Architecture patterns
 
 ### Task_2_Camera_AI_Integration: Implement the Camera interface using CameraX and integrate the AI Edge SDK (MediaPipe/TFLite) for offline-first plant identification and pest detection.
-- **Status:** IN_PROGRESS
-- **Updates:** Implemented the foundational setup including dependencies for CameraX, MediaPipe, Room, and Navigation 3.
+- **Status:** COMPLETED
+- **Updates:** Implemented the Camera interface using CameraX and integrated MediaPipe Tasks-Vision Image Classifier for offline plant/pest identification. Real-time classification is functional with a "Scanner" route. Added "ON-DEVICE AI" badge and results overlay. Project builds and camera preview works.
 - **Acceptance Criteria:**
   - Camera preview is functional
   - On-device AI model identifies plants and pests without internet
   - Detection results are passed to the UI layer
 
 ### Task_3_UI_Features_Persistence: Develop the Dashboard, Diary, Results Overview, Bug Detailed View, and Care & Logging screens using Jetpack Compose and Navigation 3. Implement Room database for persistent local storage of plant data and care history.
-- **Status:** PENDING
+- **Status:** COMPLETED
+- **Updates:** Developed the Dashboard, Diary, Results Overview, Bug Detailed View, and Care & Logging screens using Jetpack Compose and Navigation 3. Implemented a robust Room database for persistent local storage of plant data and care history. Established type-safe routing and state-driven navigation. Final build is successful and the app is fully functional and stable.
 - **Acceptance Criteria:**
   - Dashboard and Diary screens display stored data
   - Navigation between all screens works using Navigation 3
@@ -58,11 +59,20 @@ FloraFix AI Pro is a sophisticated, offline-first Android application designed f
   - UI follows Material 3 guidelines and adaptive layouts
 
 ### Task_4_Finalization_Run_Verify: Create an adaptive app icon, perform a final UI polish for responsiveness, and conduct a comprehensive run to verify app stability and alignment with the project brief.
-- **Status:** PENDING
+- **Status:** IN_PROGRESS
+- **Updates:** User feedback received:
+1. Scanner needs a manual capture button.
+2. Dashboard needs tabs (e.g., Collection, Diary).
+3. Need better collection organization.
+4. Plant name must be clearly identified.
+5. Accuracy issue: App often reports pests on healthy plants.
+
+Refining implementation to include a capture button, dashboard tabs, improved detection logic (handling healthy plants better), and clearer plant identification.
 - **Acceptance Criteria:**
   - Adaptive app icon is present
   - Application builds and runs without crashes
   - All features (Scan, Diary, Results) work offline
   - UI is verified for Material 3 fidelity and responsiveness
   - Build pass and all existing tests pass
+- **StartTime:** 2026-06-16 09:11:38 IST
 
